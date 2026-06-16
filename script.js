@@ -212,7 +212,18 @@ renderer.setSize(sizes.width, sizes.height);
 //The primary purpose of requestAnimationFrame is not to run code on each frame. requestAnimationFrame will execute the function you provide on the next frame. But then, if this function also uses requestAnimationFrame to execute that same function on the next frame, you'll end up with your function being executed on each frame forever which is exactly what we want.
 // It is used to create a loop that updates the scene and renders it at a specific frame rate. The requestAnimationFrame method takes a callback function as input and calls it before the next repaint of the browser.
 
-// Animation control using time
+//* Animate Example using requestAnimationFrame
+//Create a function named tick and call this function once. In this function, use window.requestAnimationFrame(...) to call this same function on the next frame:
+
+// const tick = () =>
+// {
+//     console.log('tick')
+//     window.requestAnimationFrame(tick)
+// }
+
+// tick() //That's it. You have your infinite loop.
+
+//* Adaptation to the framerate, Animation control using time
 // The time variable is used to keep track of the time elapsed since the last frame. It is used to calculate the delta time, which is the time difference between the current frame and the previous frame. The delta time is used to update the position and rotation of the objects in the scene.
 //  It is used to create smooth animations that are independent of the frame rate. The delta time is calculated by subtracting the current time from the previous time. The delta time is then used to update the position and rotation of the objects in the scene.
 
@@ -231,7 +242,8 @@ renderer.setSize(sizes.width, sizes.height);
  };
 */
 
-// Animation control using Three.Clock()
+//* Animation control using Three.Clock()
+
 // It is a built-in class in the three.js library. The Three.Clock class is a utility class that provides a simple way to keep track of time in your application.
 // The Three.Clock class is used to keep track of the time elapsed since the last frame. It is used to create smooth animations that are independent of the frame rate. The Three.Clock class provides methods to start, stop, and reset the clock. It also provides methods to get the elapsed time and delta time.
 
