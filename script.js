@@ -206,6 +206,10 @@ renderer.setSize(sizes.width, sizes.height);
 
 //! ANIMATION
 // Animation is the process of creating the illusion of motion by displaying a series of images or frames. In Three.js, animation is done using the requestAnimationFrame method, which is a built-in method in JavaScript that allows you to create smooth animations.
+
+//* Using requestAnimationFrame
+
+//The primary purpose of requestAnimationFrame is not to run code on each frame. requestAnimationFrame will execute the function you provide on the next frame. But then, if this function also uses requestAnimationFrame to execute that same function on the next frame, you'll end up with your function being executed on each frame forever which is exactly what we want.
 // It is used to create a loop that updates the scene and renders it at a specific frame rate. The requestAnimationFrame method takes a callback function as input and calls it before the next repaint of the browser.
 
 // Animation control using time
