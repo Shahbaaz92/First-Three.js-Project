@@ -336,6 +336,7 @@ loop();
 //  controls.enableDamping = true; // Enable damping (inertia) for smoother controls
 //  controls.update(); // Update the controls in the animation loop
 
+//* Other controls available in Three.js:
 // 2.TrackballControls - A control that allows the camera to trackball around a target. It is used to create a 3D view of the scene.
 
 // 3.FirstPersonControls - A control that allows the camera to move in first person view. It is used to create a first person view of the scene.
@@ -347,3 +348,5 @@ loop();
 // 6.TransformControls - A control that allows the user to transform objects in the scene. It is used to move, rotate, and scale objects in the scene.
 
 // 7.DragControls - A control that allows the user to drag objects in the scene. It is used to move objects in the scene using the mouse.
+
+//! Full Screen and Resizing
