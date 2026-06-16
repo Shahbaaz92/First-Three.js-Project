@@ -272,7 +272,7 @@ const loop = () => {
 };
 loop();
 
-// Animation control using gsap
+//* Library - Animation control using gsap
 // The gsap library is used to create animations in JavaScript. It provides a simple API for creating complex animations with ease. It is widely used in web development for creating animations and transitions.
 // It is a powerful library that allows you to create complex animations with ease. It is widely used in web development for creating animations and transitions.
 
@@ -285,49 +285,65 @@ loop();
 //  };
 
 //  loop();
+// GSAP has a built-in requestAnimationFrame, so you don't need to update the animation by yourself, but still, if you want to see the cube moving, you need to keep doing the renders of your scene on each frame.
 
 //! CAMERAS - Extended
 //* Camera
-// Abstract base class for cameras. This class should always be inherited when you build a new camera.
+//The Camera class is what we call an abstract class. You're not supposed to use it directly, but you can inherit from it to have access to common properties and methods. Some of the following classes inherit from the Camera class.
 
-// Types of Cameras
+//* Types of Camera Classes in Three.js:
 // 1. PerspectiveCamera - A perspective camera is a camera that simulates the way the human eye sees the world. It uses a perspective projection to create a 3D effect. It is used to create realistic 3D scenes.
 // 2. OrthographicCamera - An orthographic camera is a camera that uses an orthographic projection to create a 2D effect. It is used to create 2D scenes and is often used in games and applications where a 2D view is required.
 // 3. CubeCamera - A cube camera is a camera that captures the scene from six different angles and creates a cube map. It is used to create reflections and refractions in the scene.
 // 4. ArrayCamera - An array camera is a camera that uses multiple cameras to create a 3D effect. It is used to create complex 3D scenes and is often used in games and applications where a 3D view is required.
 // 5. StereoCamera - A stereo camera is a camera that uses two cameras to create a 3D effect. It is used to create realistic 3D scenes and is often used in games and applications where a 3D view is required.
 
-// Perspective Camera
+//* Perspective Camera
 //This camera simulates the way the human eye sees. Objects that are further away appear smaller, creating a sense of depth and realism in 3D scenes.
 
-//  const camera = new THREE.PerspectiveCamera(
-//    75, // Field of View
-//    sizes.width / sizes.height, // Aspect Ratio
-//    0.1, // Near - objects closer than this distance will not be rendered
-//    1000 // Far - objects further than this distance will not be rendered
+//  const camera = new THREE.PerspectiveCamera( 75, sizes.width / sizes.height, 0.1, 1000 );
+//Here -
+//    75 is  Field of View - It corresponds to your camera view's vertical amplitude angle in degrees. If you use a small angle, you'll end up with a long scope effect, and if you use a wide-angle, you'll end up with a fish eye effect because, in the end, what the camera sees will be stretched or squeezed to fit the canvas.
+//    sizes.width / sizes.height, is the Aspect Ratio - It is the ratio of the width to the height of the camera's view. It is used to determine how the camera will render the scene. If the aspect ratio is not set correctly, the scene will appear distorted.
+//    0.1, is the Near value - objects closer than this distance will not be rendered
+//    1000 is the Far value - objects further than this distance will not be rendered
 //  );
 
-// Orthographic Camera
+//* Orthographic Camera
 // This camera uses orthographic projection, where objects maintain their size regardless of their distance from the camera. It is often used in 2D games, architectural visualizations, and technical drawings where accurate measurements are essential.
 
 // camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 100);
 // The parameters define the left, right, top, bottom, near, and far clipping planes of the camera's view frustum.
 
-//! Controls
-//OrbitControls - A control that allows the camera to orbit around a target. It is used to create a 3D view of the scene.
-//  import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+//! Camera Custom Controls
+
+//! Camera Built-in Controls
+// 1.OrbitControls - A control that allows the camera to orbit around a     target. It is used to create a 3D view of the scene.
+//*  import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 //  const controls = new OrbitControls(camera, canvas);
+// You can now drag and drop using both the left mouse or the right mouse to move the camera, and you can scroll up or down to zoom in or out.
+// It's much easier than our custom code, and it comes with more controls
+
+//* Target
+// By default, the camera is looking at the center of the scene. We can change that with the target property.
+// This property is a Vector3, meaning that we can change its x, y and z properties.
+// If we want the OrbitControls to look above the cube by default, we just have to increase the y property
+// controls.target.y = 2
+//
+// But this won’t work just like that because we need to tell the OrbitControl to update itself. And we can do that by calling the update method right after.
+//  controls.update(); // Update the controls in the animation loop
+
 //  controls.enableDamping = true; // Enable damping (inertia) for smoother controls
 //  controls.update(); // Update the controls in the animation loop
 
-//TrackballControls - A control that allows the camera to trackball around a target. It is used to create a 3D view of the scene.
+// 2.TrackballControls - A control that allows the camera to trackball around a target. It is used to create a 3D view of the scene.
 
-//FirstPersonControls - A control that allows the camera to move in first person view. It is used to create a first person view of the scene.
+// 3.FirstPersonControls - A control that allows the camera to move in first person view. It is used to create a first person view of the scene.
 
-//FlyControls - A control that allows the camera to fly around the scene. It is used to create a flying view of the scene.
+// 4.FlyControls - A control that allows the camera to fly around the scene. It is used to create a flying view of the scene.
 
-//PointerLockControls - A control that allows the camera to move in first person view using the mouse. It is used to create a first person view of the scene using the mouse.
+// 5.PointerLockControls - A control that allows the camera to move in first person view using the mouse. It is used to create a first person view of the scene using the mouse.
 
-//TransformControls - A control that allows the user to transform objects in the scene. It is used to move, rotate, and scale objects in the scene.
+// 6.TransformControls - A control that allows the user to transform objects in the scene. It is used to move, rotate, and scale objects in the scene.
 
-//DragControls - A control that allows the user to drag objects in the scene. It is used to move objects in the scene using the mouse.
+// 7.DragControls - A control that allows the user to drag objects in the scene. It is used to move objects in the scene using the mouse.
