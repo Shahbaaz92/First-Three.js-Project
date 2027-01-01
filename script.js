@@ -284,12 +284,17 @@ renderer.setSize(sizes.width, sizes.height);
 // The Three.Timer class is a utility class that provides a simple way to keep track of time in your application. It is used to create smooth animations that are independent of the frame rate. The Three.Timer class provides methods to start, stop, and reset the timer. It also provides methods to get the elapsed time and delta time.
 
 const timer = new THREE.Timer();
+timer.connect(document);
+// The connect method is used to connect the timer to a DOM element. It allows you to display the elapsed time on the screen. The timer will update the DOM element with the elapsed time every frame. You can use any DOM element, such as a div or span, to display the elapsed time. It uses Page Visibility API to pause the timer when the page is not visible, which helps to save resources and improve performance.
 const tick = (timestamp) => {
   //The timestamp parameter is a DOMHighResTimeStamp, which is a number representing the current time in milliseconds. It is passed to the callback function of requestAnimationFrame and can be used to calculate the delta time between frames. It is automatically provided by the browser and does not need to be calculated manually. The timestamp is used to update the timer and calculate the elapsed time since the last frame.
 
   // Update the timer
+  // The timer is updated with the current timestamp, which is passed to the tick function by requestAnimationFrame. The timer keeps track of the elapsed time since the last frame and provides a delta time that can be used to update the position and rotation of objects in the scene.
   timer.update(timestamp);
   const elapsedTime = timer.getElapsed();
+  //getElapsed() method returns the total time elapsed since the timer was started. It is used to calculate the position and rotation of objects in the scene based on the elapsed time.
+
   // Update objects
   mesh.rotation.y = elapsedTime * Math.PI; //
   mesh.position.x = Math.sin(elapsedTime);
