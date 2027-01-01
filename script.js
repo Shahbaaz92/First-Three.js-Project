@@ -3,11 +3,17 @@
 // TODO First Basic Project - Rendering a simple 3D box using Three.js
 // Three.js is a JavaScript library that makes it easy to create 3D graphics in the browser. It uses WebGL to render 3D graphics and provides a simple API for creating and manipulating 3D objects.
 // It is a powerful library that allows you to create complex 3D scenes with ease. It is widely used in web development for creating 3D graphics and animations.
+//Three.js uses webGL to render 3D graphics in the browser. WebGL is a JavaScript API that allows you to create 3D graphics in the browser without the need for plugins. It is based on OpenGL ES, which is a subset of the OpenGL API used for embedded systems. WebGL is supported by all modern browsers and provides hardware-accelerated 3D graphics rendering.
+//WebGL is a low-level API that provides a lot of flexibility and control over the rendering process. However, it can be complex and difficult to use for beginners. Three.js abstracts away the complexity of WebGL and provides a simple API for creating and manipulating 3D objects. It also provides a lot of built-in features such as lighting, shadows, and materials that make it easy to create realistic 3D scenes.
 
+//Todo Three.js Installing and Importing
+// Three.js can be installed using npm (Node Package Manager) or by including the library directly in your HTML file using a script tag. The recommended way to install Three.js is by using npm, as it allows you to manage dependencies and keep your project organized.
+//! npm install three
 // Import everything from three.js
 //! import * as THREE from "three";
 //This will import all core classes of Three.js inside the THREE variable from the three dependency.
 
+//! Three.js Elements
 //* CANAVAS
 // Canvas - A canvas is an HTML element that can be used to render graphics. It is a container for the 3D scene.
 //  The canvas element is used to create a drawing surface for the 3D scene. It is used to render the 3D graphics on the screen.
@@ -27,7 +33,7 @@
 
 //* MATERIAL
 // Material - A material is a surface that can be applied to a geometry. It defines how the object will look when rendered.
-//!  const material = new THREE.MeshBasicMaterial({ color: 0xff0000 });
+//!  const material = new THREE.MeshBasicMaterial({ color: 0x000045 });
 
 //* MESH
 // Mesh - A mesh is a combination of geometry and material. It is the object that will be rendered in the scene.
@@ -35,6 +41,9 @@
 
 // Add the mesh to the scene
 //!  scene.add(mesh);
+
+//* Canvas>Scene>Mesh>Geometry+Material
+// The canvas is the container for the scene, the scene is the container for the mesh, and the mesh is the combination of geometry and material. The geometry defines the shape of the mesh, and the material defines how the mesh will look when rendered.
 
 //* SIZES
 //  Sizes - The sizes of the scene are the width and height of the viewport. It defines how the scene will be rendered on the screen.
@@ -54,12 +63,16 @@
 
 //* RENDERER
 //  Render - A renderer is a component that renders the scene and camera. It takes the scene and camera as input and outputs the rendered image to the screen. Renderer is always last step.
+
 //!  const renderer = new THREE.WebGLRenderer({
 //!    canvas: canvas,
 //!  });
 //!  renderer.setSize(sizes.width, sizes.height);
 
 //!  renderer.render(scene, camera);
+
+//* Canvas>Renderer>Scene+Camera>Mesh>Geometry+Material
+// The canvas is the container for the renderer, the renderer takes the scene and camera as input and outputs the rendered image to the screen. The scene is the container for the mesh, and the mesh is the combination of geometry and material. The geometry defines the shape of the mesh, and the material defines how the mesh will look when rendered.
 
 //TODO  Practice
 import * as THREE from "three";
@@ -80,6 +93,7 @@ const sizes = {
 
 /**
  * Cursor
+ // The cursor object is used to store the position of the mouse cursor in normalized device coordinates (NDC). NDC is a coordinate system where the x and y coordinates range from -1 to 1, with (0, 0) being the center of the screen. The cursor position is updated whenever the mouse moves, and it is used to control the camera position in the animation loop.
  */
 const cursor = {
   x: 0,
@@ -166,6 +180,8 @@ const axesHelper = new THREE.AxesHelper(3);
 
 camera.lookAt(mesh.position); // Make the camera look at the mesh position.
 
+// camera.lookAt(new THREE.Vector3(0, -1, 0));// Make the camera look at the point (0, -1, 0) in the scene.
+
 //! GROUPING OBJECTS
 
 //* Scene Graph - The scene graph is a hierarchical representation of the objects in the scene. It defines the parent-child relationship between the objects in the scene.
@@ -174,26 +190,34 @@ camera.lookAt(mesh.position); // Make the camera look at the mesh position.
 //TODO  New Group
 
 /*
- const group = new THREE.Group();
- group.position.y = 1;
- group.scale.y = 1;
- group.rotation.y = 1;
- scene.add(group);
- const cube1 = new THREE.Mesh(
-   new THREE.BoxGeometry(1, 1, 1),
-   new THREE.MeshBasicMaterial({ color: 0x463a00 })
- );
- const cube2 = new THREE.Mesh(
-   new THREE.BoxGeometry(1, 1, 1),
-   new THREE.MeshBasicMaterial({ color: 0x00463a })
- );
- const cube3 = new THREE.Mesh(
-   new THREE.BoxGeometry(1, 1, 1),
-   new THREE.MeshBasicMaterial({ color: 0x46003a })
- );
- group.add(cube1, cube2, cube3);
- cube2.position.set(1.5, 0, 0);
- cube3.position.set(-1.5, 0, 0);
+ 
+ * Objects
+ 
+const group = new THREE.Group()
+group.scale.y = 2
+group.rotation.y = 0.2
+scene.add(group)
+
+const cube1 = new THREE.Mesh(
+    new THREE.BoxGeometry(1, 1, 1),
+    new THREE.MeshBasicMaterial({ color: 0xff0000 })
+)
+cube1.position.x = - 1.5
+group.add(cube1)
+
+const cube2 = new THREE.Mesh(
+    new THREE.BoxGeometry(1, 1, 1),
+    new THREE.MeshBasicMaterial({ color: 0x00ff00 })
+)
+cube2.position.x = 0
+group.add(cube2)
+
+const cube3 = new THREE.Mesh(
+    new THREE.BoxGeometry(1, 1, 1),
+    new THREE.MeshBasicMaterial({ color: 0x0000ff })
+)
+cube3.position.x = 1.5
+group.add(cube3)
 */
 
 //* Rendering (Continued from above)
