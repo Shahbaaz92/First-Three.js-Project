@@ -275,14 +275,25 @@ renderer.setSize(sizes.width, sizes.height);
 
 // It is a built-in class in the three.js library. The Three.Clock class is a utility class that provides a simple way to keep track of time in your application.
 // The Three.Clock class is used to keep track of the time elapsed since the last frame. It is used to create smooth animations that are independent of the frame rate. The Three.Clock class provides methods to start, stop, and reset the clock. It also provides methods to get the elapsed time and delta time.
+//The Three.Clock is deprecated in the latest version of Three.js. Instead, you can use the built-in performance.now() method to get the current time in milliseconds. You can then calculate the delta time between frames by subtracting the current time from the previous time. The delta time can then be used to update the position and rotation of objects in the scene.
 
-const clock = new THREE.Clock();
-const loop = () => {
-  const elaspedTime = clock.getElapsedTime();
+//Example of Animation control using Three.Clock()
+// const clock = new THREE.Clock();
+
+//*Animation with Three.Timer()
+// The Three.Timer class is a utility class that provides a simple way to keep track of time in your application. It is used to create smooth animations that are independent of the frame rate. The Three.Timer class provides methods to start, stop, and reset the timer. It also provides methods to get the elapsed time and delta time.
+
+const timer = new THREE.Timer();
+const tick = (timestamp) => {
+  //The timestamp parameter is a DOMHighResTimeStamp, which is a number representing the current time in milliseconds. It is passed to the callback function of requestAnimationFrame and can be used to calculate the delta time between frames. It is automatically provided by the browser and does not need to be calculated manually. The timestamp is used to update the timer and calculate the elapsed time since the last frame.
+
+  // Update the timer
+  timer.update(timestamp);
+  const elapsedTime = timer.getElapsed();
   // Update objects
-  mesh.rotation.y = elaspedTime * Math.PI; //
-  mesh.position.x = Math.sin(elaspedTime);
-  mesh.position.y = Math.cos(elaspedTime);
+  mesh.rotation.y = elapsedTime * Math.PI; //
+  mesh.position.x = Math.sin(elapsedTime);
+  mesh.position.y = Math.cos(elapsedTime);
 
   //Update camera
   // camera.position.x = cursor.x * 10;
@@ -297,9 +308,9 @@ const loop = () => {
   // Render Object
   renderer.render(scene, camera);
   // Call the loop again
-  window.requestAnimationFrame(loop);
+  window.requestAnimationFrame(tick);
 };
-loop();
+tick();
 
 //* Library - Animation control using gsap
 // The gsap library is used to create animations in JavaScript. It provides a simple API for creating complex animations with ease. It is widely used in web development for creating animations and transitions.
