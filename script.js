@@ -325,6 +325,7 @@ tick();
 
 //* Library - Animation control using gsap
 //We use a libraries like gsap to create animations in JavaScript. It provides a simple API for creating complex animations with ease. It is widely used in web development for creating animations and transitions. GSAP has a built-in requestAnimationFrame, so you don't need to update the animation by yourself, but still, if you want to see the cube moving, you need to keep doing the renders of your scene on each frame.
+
 //* GSAP Library - GreenSock Animation Platform
 // The gsap library is used to create animations in JavaScript. It provides a simple API for creating complex animations with ease. It is widely used in web development for creating animations and transitions.
 // It is a powerful library that allows you to create complex animations with ease. It is widely used in web development for creating animations and transitions.
@@ -339,6 +340,8 @@ tick();
 
 //  loop();
 // GSAP has a built-in requestAnimationFrame, so you don't need to update the animation by yourself, but still, if you want to see the cube moving, you need to keep doing the renders of your scene on each frame.
+
+// Other Libraries - Animation control using anime.js, mo.js, velocity.js, popmotion, and many more. These libraries provide a simple API for creating complex animations with ease. They are widely used in web development for creating animations and transitions.
 
 //! CAMERAS - Extended
 //* Camera
