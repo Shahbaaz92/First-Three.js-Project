@@ -298,6 +298,7 @@ const tick = (timestamp) => {
 
   // Update objects
   mesh.rotation.y = elapsedTime * Math.PI; //
+  // mesh.rotation.x = elapsedTime * Math.PI; //
   mesh.position.x = Math.sin(elapsedTime);
   mesh.position.y = Math.cos(elapsedTime);
 
@@ -318,7 +319,13 @@ const tick = (timestamp) => {
 };
 tick();
 
+//* Rendering using setAnimationLoop() -
+//  The setAnimationLoop() method is a built-in method in the three.js library that allows you to create a loop that updates the scene and renders it at a specific frame rate. It takes a callback function as input and calls it before the next repaint of the browser. The setAnimationLoop() method is similar to requestAnimationFrame(), but it is designed specifically for use with three.js and provides additional features such as automatic handling of VR and AR rendering.
+//Example - renderer.setAnimationLoop(tick); - here tick is the callback function that will be called before the next repaint of the browser. The setAnimationLoop() method will automatically handle the timing of the loop and ensure that it runs at a consistent frame rate. It is recommended to use setAnimationLoop() instead of requestAnimationFrame() when working with three.js, as it provides additional features and optimizations for rendering 3D scenes. We use requestAnimationFrame() here because we are not using VR or AR rendering in this example.
+
 //* Library - Animation control using gsap
+//We use a libraries like gsap to create animations in JavaScript. It provides a simple API for creating complex animations with ease. It is widely used in web development for creating animations and transitions. GSAP has a built-in requestAnimationFrame, so you don't need to update the animation by yourself, but still, if you want to see the cube moving, you need to keep doing the renders of your scene on each frame.
+//* GSAP Library - GreenSock Animation Platform
 // The gsap library is used to create animations in JavaScript. It provides a simple API for creating complex animations with ease. It is widely used in web development for creating animations and transitions.
 // It is a powerful library that allows you to create complex animations with ease. It is widely used in web development for creating animations and transitions.
 
