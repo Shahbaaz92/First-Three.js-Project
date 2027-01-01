@@ -251,10 +251,15 @@ renderer.setSize(sizes.width, sizes.height);
 // The time variable is used to keep track of the time elapsed since the last frame. It is used to calculate the delta time, which is the time difference between the current frame and the previous frame. The delta time is used to update the position and rotation of the objects in the scene.
 //  It is used to create smooth animations that are independent of the frame rate. The delta time is calculated by subtracting the current time from the previous time. The delta time is then used to update the position and rotation of the objects in the scene.
 
-/* let time = Date.now();
+//Example of Animation control using time
+// let time = Date.now();
+
+//* Animation using performance.now() - It is a built-in method in JavaScript that returns the current time in milliseconds. It is used to calculate the delta time between frames. The performance.now() method is more accurate than Date.now() and is recommended for use in animations.
+
+/* let time = performance.now();
 
   const loop = () => {
-  const currentTime = Date.now();
+  const currentTime = performance.now();
   const deltaTime = currentTime - time;
   time = currentTime;
 
